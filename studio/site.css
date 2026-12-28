@@ -1,0 +1,65 @@
+/* Small common adjustments for the Dubai pages, kept out of the exported theme. */
+:is(.journal,.accounting) .language-switcher[data-astro-cid-l4evwy7q] {
+  border:0;border-radius:0;gap:0
+}
+:is(.journal,.accounting) .language-switcher[data-astro-cid-l4evwy7q] a[data-astro-cid-l4evwy7q] {
+  min-width:36px;min-height:44px;padding:0;background:transparent;color:inherit;
+  font-size:14px;font-weight:400;text-decoration:none
+}
+:is(.journal,.accounting) .language-switcher[data-astro-cid-l4evwy7q] a[aria-current=page] {
+  background:transparent;color:inherit;font-weight:400
+}
+:is(.journal,.accounting) .language-switcher a:not([aria-current]):not(:hover):not(:focus-visible) {opacity:.68}
+:is(.journal,.accounting) .corporate-header__menu[data-astro-cid-n2dxtjzh] .menu-callback[data-astro-cid-n2dxtjzh]:is(:hover,:focus-visible) {
+  text-decoration:none
+}
+@media (min-width:1280px) {
+  :is(.journal,.accounting) .corporate-header__menu[data-astro-cid-n2dxtjzh] a[aria-current] {text-decoration:none;position:relative}
+  :is(.journal,.accounting)[data-navmark="2"] .corporate-header__menu[data-astro-cid-n2dxtjzh] a[aria-current] {
+    text-decoration:none;position:relative
+  }
+  :is(.journal,.accounting)[data-navmark="2"] .corporate-header__menu[data-astro-cid-n2dxtjzh] a[aria-current]::after {
+    content:"";position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);
+    width:5px;height:5px;border-radius:50%;background:currentColor
+  }
+}
+@media (max-width:1279px) {
+  :is(.journal,.accounting) .corporate-header__menu[data-astro-cid-n2dxtjzh] a[aria-current] {
+    text-decoration:none
+  }
+  :is(.journal,.accounting)[data-navmark="2"] .corporate-header__menu[data-astro-cid-n2dxtjzh] a[aria-current] {
+    text-decoration:none;position:relative
+  }
+  :is(.journal,.accounting)[data-navmark="2"] .corporate-header__menu[data-astro-cid-n2dxtjzh] a[aria-current]::after {
+    content:"";position:absolute;right:4px;top:50%;width:6px;height:6px;
+    border-radius:50%;background:currentColor;transform:translateY(-50%)
+  }
+}
+.corporate-header a.corporate-header__logo {color:inherit;text-decoration:none}
+@media(prefers-reduced-motion:no-preference) {
+  [data-enter="waiting"] {opacity:0;translate:0 14px}
+  [data-enter="visible"] {animation:ms-section-in .62s cubic-bezier(.2,.72,.22,1) backwards}
+  @keyframes ms-section-in {from {opacity:0;translate:0 14px}}
+  .page-article .guide-body :is(.journal-button,.cta),.page-blog .topics button,.related .journal-link {transition:background-color .22s,color .22s,border-color .22s}
+}
+@media print { [data-enter] {opacity:1!important;translate:none!important} }
+@media(max-width:1024px) {
+  .page-meydan-2 #setup .full-steps h3,.accounting .full-process .full-steps h3 {overflow-wrap:anywhere;text-wrap:pretty}
+  .journal .guide-body :is(a,p,li),.journal .guide-side a,.journal .topics button,.journal .related-label h2 {overflow-wrap:anywhere}
+  .page-article .guide-grid>* {min-width:0}
+  .page-article .related-label {flex-wrap:wrap}
+  .full-page .full-form-fields label {min-width:0}
+}
+@media(max-width:700px) {
+  .accounting .corporate-header__menu a {min-height:36px;display:flex;align-items:center}
+  .accounting .corporate-header__menu {row-gap:0}
+  .accounting .account-hero .account-actions .action {white-space:normal;text-align:center}
+  .page-meydan-2 .mf-actions {flex-wrap:wrap;gap:6px 16px}
+  .journal .topics button {min-height:44px}
+  .page-article .guide-body .cta a {max-width:100%;white-space:normal}
+}
+@media(max-width:365px) {
+  .journal .related .journal-card h3 a {font-size:22px}
+  .page-article .guide-body :is(h2,h3),.journal #contact-title {overflow-wrap:anywhere}
+  .page-blog .journal-intro h1 {font-size:30px}
+}

@@ -1,0 +1,29 @@
+/* Dubai navigation. Use the same breakpoint for every language and page. */
+.corporate-header.ms-nav .corporate-header__inner {
+  position:relative;display:flex!important;align-items:center!important;flex-direction:row!important;
+  justify-content:space-between!important;gap:clamp(12px,1.8vw,34px)!important;flex-wrap:nowrap!important;
+}
+.corporate-header.ms-nav .corporate-header__logo{flex:0 0 clamp(128px,11vw,180px)!important;width:auto!important;margin:0 auto 0 0!important}
+.corporate-header.ms-nav .corporate-header__logo svg{display:block;width:100%;height:auto}
+.corporate-header.ms-nav .corporate-header__menu{display:flex!important;align-items:center!important;flex-flow:row nowrap!important;gap:clamp(12px,1.35vw,30px)!important;margin:0!important;font-size:clamp(14px,1.04vw,18px)!important}
+.corporate-header.ms-nav .corporate-header__menu>a{white-space:nowrap;line-height:1.3;text-decoration:none!important;letter-spacing:normal}
+.corporate-header.ms-nav .corporate-header__menu>a[aria-current]{text-decoration:underline!important;text-underline-offset:6px;text-decoration-thickness:1px!important}
+.corporate-header.ms-nav .corporate-header__menu>a[aria-current]::after{content:none!important}
+.corporate-header.ms-nav .language-switcher{display:flex!important;position:static!important;align-items:center;flex:none;gap:0!important;padding:0!important;margin:0!important;background:none;border:0!important}
+.corporate-header.ms-nav .language-switcher>a{display:grid;place-items:center;min-height:44px;min-width:36px;padding:0!important;color:inherit;background:none!important;font:inherit;font-size:14px;text-decoration:none}
+.corporate-header.ms-nav .language-switcher>a:not([aria-current]):not(:hover){opacity:.68}
+.corporate-header.ms-nav .menu-toggle{display:none!important}
+@media(max-width:1150px){
+ .corporate-header.ms-nav .corporate-header__inner{gap:8px!important;min-height:72px!important;padding:0 4vw!important}
+ .corporate-header.ms-nav .corporate-header__logo{flex-basis:clamp(112px,18vw,152px)!important}
+ .corporate-header.ms-nav .menu-toggle{display:grid!important;place-content:center;gap:7px;background:none;color:inherit;border:0;padding:0;width:44px;height:44px;cursor:pointer}
+ .corporate-header.ms-nav .menu-toggle span{display:block;width:24px;height:1px;background:currentColor}
+ .corporate-header.ms-nav .menu-toggle[aria-expanded=true] span:first-child{transform:translateY(4px) rotate(45deg)}
+ .corporate-header.ms-nav .menu-toggle[aria-expanded=true] span:last-child{transform:translateY(-4px) rotate(-45deg)}
+ .corporate-header.ms-nav .corporate-header__menu{display:none!important;position:absolute!important;inset:100% 0 auto!important;width:100%!important;box-sizing:border-box;max-height:calc(100dvh - 72px)!important;overflow:auto;background:#252330!important;color:#fdfcfc;padding:8px 5vw 24px!important;z-index:20;flex-flow:column nowrap!important;align-items:stretch!important;gap:0!important}
+ .corporate-header.ms-nav:has(.menu-toggle[aria-expanded=true]) .corporate-header__menu{display:flex!important}
+ .corporate-header.ms-nav .corporate-header__menu>a{display:block;min-height:46px;box-sizing:border-box;padding:13px 0;font-size:16px;white-space:normal;border-top:1px solid #ffffff30}
+}
+@media(max-width:700px){
+ .corporate-header.ms-nav .corporate-header__inner{min-height:54px!important;gap:4px!important}
+}

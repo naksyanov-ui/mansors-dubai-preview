@@ -1,0 +1,712 @@
+.plan-picker {
+  display: grid;
+  grid-template-columns: repeat(19, minmax(0, 1fr));
+  margin: 0 0 24px;
+  border-bottom: 1px solid var(--palette-line);
+}
+.plan-picker button {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 0 4px;
+  min-height: 44px;
+  color: var(--palette-graphite);
+  font: 400 16px/1.3 var(--f-body);
+  cursor: pointer;
+}
+.plan-picker button:hover, .plan-picker [aria-pressed=true] {color: var(--palette-red)}
+.plan-picker [aria-pressed=true] {border-color: currentColor; font-weight: 550}
+
+#packages[data-plans] {
+  --inset: clamp(20px, 2vw, 36px);
+  --separator: var(--palette-line);
+}
+[data-plans] .plans {gap: 16px}
+[data-plans] .plan {
+  border: 0;
+  padding: var(--inset);
+  color: var(--palette-graphite);
+}
+[data-plans] .plan h3 {
+  font: 500 clamp(18px, 1.53vw, 24px)/1.27 var(--f-body);
+  text-wrap: balance;
+}
+[data-plans] .plan p {
+  font: 400 clamp(16px, 1.28vw, 19px)/1.45 var(--f-body);
+  margin: 12px 0 28px;
+  text-wrap: pretty;
+  color: color-mix(in srgb, currentColor 80%, transparent);
+}
+[data-plans] .price {
+  margin: 0 0 20px;
+  font: 400 clamp(20px, 1.8vw, 28px)/1.25 var(--f-display);
+  letter-spacing: -.025em;
+  color: var(--palette-red);
+}
+[data-plans] .plan .action {
+  font-size: 16px;
+  padding-inline: 14px;
+  min-height: 50px;
+  justify-content: center;
+}
+[data-plans] .plan.selected {
+  background: var(--palette-red);
+  color: var(--palette-paper);
+  --separator: var(--palette-white-line);
+}
+[data-plans] .plan.selected .price {color: inherit}
+[data-plans] .plan.selected .action {background: var(--palette-paper); color: var(--palette-red)}
+
+/* Светлые карточки с тонкой линией над ценой */
+[data-plans="1"] .plan {border-top: 2px solid var(--palette-red)}
+[data-plans="1"] .price {
+  border-top: 1px solid var(--separator);
+  padding-top: 20px;
+}
+
+/* Стоимость первой строкой */
+[data-plans="2"] .plans {gap: 0; border: 1px solid var(--palette-line)}
+[data-plans="2"] .plan {background: var(--palette-paper)}
+[data-plans="2"] .plan + .plan {border-left: 1px solid var(--palette-line)}
+[data-plans="2"] .price {order: -1; margin-bottom: 28px; font-size: clamp(22px, 2.1vw, 34px)}
+[data-plans="2"] .action {border: 1px solid var(--palette-red); color: var(--palette-red); background: transparent}
+[data-plans="2"] .plan:not(.selected) .action:hover {background: var(--palette-red); color: var(--palette-paper)}
+
+/* Компактный список */
+[data-plans="3"] .plans {grid-template-columns: 1fr; gap: 0; border-block: 1px solid var(--palette-line)}
+[data-plans="3"] .plan {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(212px,.53fr) auto;
+  gap: 8px 3vw;
+  align-items: center;
+  background: transparent;
+}
+[data-plans="3"] .plan + .plan {border-top: 1px solid var(--palette-line)}
+[data-plans="3"] .plan p {grid-area: 2/1; margin: 0}
+[data-plans="3"] .price {grid-area: 1/2/3; margin: 0}
+[data-plans="3"] .plan .action {grid-area: 1/3/3; padding-inline: 26px}
+
+/* Темная панель */
+[data-plans="4"] .plans {gap: 0; background: var(--palette-graphite)}
+[data-plans="4"] .plan {
+  background: transparent;
+  color: var(--palette-paper);
+  --separator: var(--palette-champagne-line);
+}
+[data-plans="4"] .plan + .plan {border-left: 1px solid var(--separator)}
+[data-plans="4"] .price {color: var(--palette-champagne); margin: 18px 0 0}
+[data-plans="4"] .plan h3 {order: -2}
+[data-plans="4"] .price {order: -1}
+[data-plans="4"] .plan p {border-top: 1px solid var(--separator); margin-top: 22px; padding-top: 18px}
+[data-plans="4"] .plan .action {background: transparent; border: 1px solid var(--palette-champagne); color: var(--palette-paper)}
+[data-plans="4"] .plan .action:hover, [data-plans="4"] .plan.selected .action {background: var(--palette-paper); color: var(--palette-red);border-color: var(--palette-paper)}
+
+@media (max-width: 860px) {
+  [data-plans] .plans {grid-template-columns: minmax(0,1fr)}
+  [data-plans] .plan p {margin: 8px 0 18px}
+  [data-plans] .price {font-size: 22px; margin: 0 0 16px}
+  [data-plans="1"] .price {padding-top: 14px}
+  [data-plans="2"] .plan + .plan, [data-plans="4"] .plan + .plan {
+    border-left: 0;
+    border-top: 1px solid var(--separator);
+  }
+  [data-plans="2"] .price {font-size: 26px}
+  [data-plans="3"] .plan {
+    grid-template-columns: minmax(0,1fr) auto;
+    padding: 22px 12px;
+    gap: 10px;
+  }
+  [data-plans="3"] .plan h3, [data-plans="3"] .plan p {grid-column: 1/-1; margin: 0}
+  [data-plans="3"] .price {grid-area: 3/1; font: 500 17px/1.3 var(--f-body); margin: 0}
+  [data-plans="3"] .plan .action {grid-area: 3/2; padding: 0 12px; font-size: 15px; min-height: 46px}
+  [data-plans="4"] .price {margin: 14px 0 0}
+  [data-plans="4"] .plan p {padding-top: 14px; margin-top: 16px}
+}
+@media (max-width: 900px) {
+  .plan-picker {grid-template-columns: repeat(10, minmax(0, 1fr))}
+}
+@media (max-width: 540px) {
+  .plan-picker {grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; justify-content: space-between; margin-bottom: 16px}
+  .plan-picker button {padding: 0 1px; font-size: 14px}
+}
+@media (max-width: 380px) {
+  [data-plans="3"] .plan .action {grid-area: 4/1/5/-1}
+  .plan-picker button {font-size: 13px}
+}
+
+/* Пакеты 5–8. Одинаковый порядок и общие горизонтали во всех трех карточках. */
+.classic-plans .plans {
+  column-gap: clamp(16px, 1.65vw, 28px);
+  row-gap: 16px;
+}
+.classic-plans .plan {
+  background: var(--palette-graphite);
+  color: var(--palette-paper);
+  --separator: var(--palette-champagne-line);
+}
+.classic-plans .plan h3 {
+  font-weight: 450;
+  font-size: clamp(18px, 1.6vw, 24px);
+}
+.classic-plans .plan p {
+  margin: 12px 0 28px;
+  color: color-mix(in srgb, currentColor 82%, transparent);
+}
+.classic-plans .plan .price {
+  font: 450 clamp(19px, 1.65vw, 26px)/1.3 var(--f-body);
+  letter-spacing: normal;
+  color: var(--palette-champagne);
+  margin-bottom: 20px;
+}
+.classic-plans .plan .action {
+  background: transparent;
+  border: 1px solid var(--palette-champagne);
+  color: var(--palette-paper);
+  transition: background-color .2s, color .2s;
+}
+.classic-plans .action::before {display: none}
+.classic-plans .plan .action:is(:hover,:focus-visible) {
+  background: var(--palette-paper);
+  color: var(--palette-graphite);
+}
+@media (min-width: 861px) {
+  .classic-plans .plan {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 4;
+    row-gap: 0;
+  }
+}
+
+/* 05. Тонкая линия над стоимостью */
+[data-plans="5"] .plan .price {
+  padding-top: 18px;
+  border-top: 1px solid var(--separator);
+}
+
+/* 06. Симметричная композиция с верхней полосой */
+[data-plans="6"] .plan {
+  text-align: center;
+  border-top: 4px solid var(--palette-champagne);
+}
+[data-plans="6"] .plan h3 {color: var(--palette-champagne)}
+[data-plans="6"] .plan p {text-wrap: balance}
+[data-plans="6"] .plan .price {
+  color: inherit;
+  font: 400 clamp(21px, 1.85vw, 28px)/1.28 var(--f-display);
+}
+[data-plans="6"] .plan .action {
+  color: var(--palette-graphite);
+  background: var(--palette-champagne);
+}
+
+/* 07. Светлая карточка с графитовой кнопкой */
+[data-plans="7"] .plan {
+  background: var(--palette-light);
+  border-top: 3px solid var(--palette-graphite);
+  color: var(--palette-graphite);
+}
+[data-plans="7"] .plan .price {
+  color: var(--palette-red);
+  font-weight: 500;
+}
+[data-plans="7"] .plan .action {
+  background: var(--palette-graphite);
+  border-color: var(--palette-graphite);
+}
+[data-plans="7"] .plan .action:is(:hover,:focus-visible) {
+  background: var(--palette-red);
+  border-color: var(--palette-red);
+  color: var(--palette-paper);
+}
+
+/* 08. Графитовый заголовок и светлая нижняя часть */
+[data-plans="8"] .plan {
+  background: var(--palette-paper);
+  border: 1px solid var(--palette-line);
+  color: var(--palette-graphite);
+}
+[data-plans="8"] .plan h3 {
+  margin: calc(-1 * var(--inset) - 1px) calc(-1 * var(--inset) - 1px) 0;
+  padding: 18px var(--inset);
+  background: var(--palette-graphite);
+  color: var(--palette-paper);
+}
+[data-plans="8"] .plan p {margin-top: 18px}
+[data-plans="8"] .plan .price {
+  color: inherit;
+  font: 400 clamp(21px, 1.85vw, 28px)/1.28 var(--f-display);
+}
+[data-plans="8"] .plan .action {
+  color: var(--palette-red);
+  border-color: var(--palette-red);
+}
+[data-plans="8"] .plan .action:is(:hover,:focus-visible) {
+  background: var(--palette-red);
+  color: var(--palette-paper);
+}
+
+/* Состояние после выбора пакета */
+#packages.classic-plans .plan.selected {
+  background: var(--palette-red);
+  border-color: var(--palette-red);
+  color: var(--palette-paper);
+  --separator: var(--palette-white-line);
+}
+#packages.classic-plans .plan.selected h3,
+#packages.classic-plans .plan.selected .price {color: inherit}
+#packages[data-plans="8"] .plan.selected h3 {
+  background: var(--palette-red);
+  box-shadow: inset 0 -1px var(--palette-white-line);
+}
+#packages.classic-plans .plan.selected .action {
+  background: var(--palette-paper);
+  border-color: var(--palette-paper);
+  color: var(--palette-red);
+}
+
+@media (max-width: 860px) {
+  .classic-plans .plan p {margin-bottom: 20px}
+  .classic-plans .plan .price {margin-bottom: 16px}
+  [data-plans="5"] .plan .price {padding-top: 14px}
+  [data-plans="8"] .plan h3 {padding-block: 15px}
+}
+@media (prefers-reduced-motion: reduce) {
+  .classic-plans .plan .action {transition: none}
+}
+
+/* 09–19. Действие доступно по всей площади карточки. */
+.compare-plans .plan {
+  position: relative;
+  min-width: 0;
+  padding: clamp(22px, 2.2vw, 42px);
+  background: var(--palette-graphite);
+  color: var(--palette-paper);
+}
+.compare-plans .plan p {
+  margin: 14px 0 36px;
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.48;
+  color: color-mix(in srgb, currentColor 76%, transparent);
+}
+.compare-plans .price {
+  color: inherit;
+  margin: 0;
+  font: 450 clamp(18px, 1.45vw, 23px)/1.35 var(--f-body);
+  letter-spacing: normal;
+}
+#packages.compare-plans .plan .action {
+  position: static;
+  overflow: visible;
+  isolation: auto;
+  min-width: 0;
+  justify-content: start;
+  padding: 0;
+  min-height: 44px;
+  align-self: start;
+  margin: 8px 0 -10px;
+  color: var(--palette-champagne);
+  background: none;
+  font: 400 16px/1.4 var(--f-body);
+  text-decoration: underline;
+  text-underline-offset: .3em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 46%, transparent);
+  transition: text-decoration-color .18s ease;
+}
+.compare-plans .plan .action::before {display: none}
+.compare-plans .plan .action::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+#packages.compare-plans:is([data-plans="9"], [data-plans="10"], [data-plans="11"]) .plan .action {
+  display: block;
+  line-height: 44px;
+  text-align: left;
+  padding-inline: 0;
+}
+#packages.compare-plans .plan:is(:hover, :focus-within) .action {text-decoration-color: currentColor}
+.compare-plans .plan:has(.action:focus-visible) {
+  outline: 2px solid var(--palette-champagne);
+  outline-offset: 3px;
+}
+.compare-plans .plan .action:focus-visible {outline: none}
+
+/* 09. Название в роли заголовка, цена и выбор внизу. */
+[data-plans="9"] .plan h3 {
+  font: 380 clamp(29px, 2.55vw, 48px)/1.1 var(--f-display);
+  letter-spacing: -.03em;
+}
+[data-plans="9"] .plan .price {
+  padding-top: 20px;
+  border-top: 1px solid var(--palette-champagne-line);
+}
+
+/* 10. Стоимость в одинаковой позиции над описанием тарифа. */
+[data-plans="10"] .plans {gap: 0}
+[data-plans="10"] .plan + .plan {border-left: 1px solid var(--palette-champagne-line)}
+[data-plans="10"] .plan .price {
+  order: -1;
+  margin-bottom: 36px;
+  color: var(--palette-champagne);
+  font: 380 clamp(24px, 2.48vw, 46px)/1.16 var(--f-display);
+  letter-spacing: -.035em;
+}
+[data-plans="10"] .plan h3 {font-size: clamp(18px,1.5vw,24px)}
+[data-plans="10"] .plan p {margin: 8px 0 24px}
+#packages[data-plans="10"] .plan .action {color: inherit}
+
+/* 11. Условия выбора — основная строка. */
+[data-plans="11"] .plan {
+  background: var(--palette-light);
+  color: var(--palette-graphite);
+}
+[data-plans="11"] .plan h3 {
+  font: 400 16px/1.45 var(--f-body);
+  color: var(--palette-muted);
+}
+[data-plans="11"] .plan p {
+  margin: 22px 0 36px;
+  font: 400 clamp(24px,2.18vw,40px)/1.17 var(--f-display);
+  letter-spacing: -.025em;
+  color: inherit;
+  text-wrap: balance;
+}
+#packages[data-plans="11"] .plan .action {color: var(--palette-red)}
+
+/* 12, 13 и цветовые варианты. Карточки с акцентной полосой. */
+:is([data-plans="12"], .price-plans) .plan {
+  background: var(--palette-light);
+  color: var(--palette-graphite);
+  border-top: 4px solid var(--palette-red);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  column-gap: 12px;
+}
+:is([data-plans="12"], .price-plans) .plan h3 {
+  grid-column: 1 / -1;
+  font: 500 clamp(24px,2.1vw,36px)/1.22 var(--f-body);
+  letter-spacing: -.02em;
+}
+:is([data-plans="12"], .price-plans) .plan p {
+  grid-column: 1 / -1;
+  align-self: start;
+  margin-top: 10px;
+}
+[data-plans="12"] .plan .price {font: 400 clamp(16px,1.3vw,21px)/1.4 var(--f-body)}
+#packages[data-plans="12"] .plan .action {
+  color: var(--palette-red);
+  font-size: 15px;
+  margin: 0;
+  padding-inline: 14px;
+  text-decoration: none;
+  border: 1px solid var(--palette-line);
+}
+#packages[data-plans="12"] .plan:is(:hover, :focus-within) .action {border-color: currentColor}
+#packages.compare-plans .plan.selected {
+  background: var(--palette-red);
+  color: var(--palette-paper);
+}
+#packages.compare-plans .plan.selected :is(h3, .price, .action) {color: inherit}
+#packages.compare-plans .plan.selected .action {
+  background: transparent;
+  border-color: var(--palette-white-line);
+}
+
+/* 13. Цена заменяет подпись действия. */
+.price-plans {
+  --price-accent: var(--palette-red);
+  --price-hover: var(--palette-red-hover);
+  --price-ink: var(--palette-paper);
+  --price-surface: var(--palette-light);
+  --price-text: var(--palette-graphite);
+  --price-stripe: var(--price-accent);
+}
+[data-plans="19"] {
+  --price-accent: var(--palette-paper);
+  --price-hover: var(--palette-silver);
+  --price-ink: var(--palette-graphite);
+  --price-surface: var(--palette-graphite);
+  --price-text: var(--palette-paper);
+  --price-stripe: var(--palette-champagne);
+}
+.price-plans .plan {
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--price-surface);
+  color: var(--price-text);
+  border-top-color: var(--price-stripe);
+}
+.price-plans .plan h3 {
+  font: 400 clamp(24px, 2.1vw, 36px)/1.2 var(--f-display);
+  letter-spacing: -.03em;
+}
+@media (min-width: 861px) {
+  .price-plans .plan {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    align-items: start;
+  }
+}
+.price-plans .plan .price {display: none}
+#packages.price-plans .plan .action {
+  justify-content: center;
+  width: 100%;
+  min-height: 54px;
+  padding: 12px;
+  margin: 0;
+  background: var(--price-accent);
+  color: var(--price-ink);
+  font: 500 clamp(16px, 1.25vw, 20px)/1.35 var(--f-body);
+  text-decoration: none;
+}
+#packages.price-plans .plan:not(.selected):is(:hover, :focus-within) .action {
+  background: var(--price-hover);
+}
+#packages.price-plans .plan.selected {
+  background: var(--price-accent);
+  color: var(--price-ink);
+}
+#packages.price-plans .plan.selected .action {
+  background: var(--price-ink);
+  color: var(--price-accent);
+}
+@media (min-width: 861px) and (max-width: 1190px), (max-width: 380px) {
+  [data-plans="12"] .plan {grid-template-columns: minmax(0,1fr);row-gap: 8px}
+  [data-plans="12"] .plan p {margin: 0 0 16px}
+  [data-plans="12"] .plan .action {justify-self: start}
+}
+@media (max-width: 860px) {
+  .compare-plans .plan {padding: 22px 20px}
+  .compare-plans .plan p {margin-bottom: 22px}
+  [data-plans="9"] .plan .price {padding-top: 16px}
+  [data-plans="10"] .plan + .plan {border-left: 0; border-top: 1px solid var(--palette-champagne-line)}
+  [data-plans="10"] .plan .price {font-size: clamp(26px,7.5vw,38px); margin-bottom: 22px}
+  [data-plans="10"] .plan p {margin-bottom: 6px}
+  [data-plans="11"] .plan p {margin-top: 14px}
+}
+
+.plan-picker--review {grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 32px}
+@media (max-width: 700px) {
+  .plan-picker--review {grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 20px}
+  .plan-picker--review button {font-size: 14px; padding: 6px 2px}
+}
+
+:is([data-plans="14"], [data-plans="15"], [data-plans="16"]) .plan {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  color: var(--palette-graphite);
+}
+:is([data-plans="14"], [data-plans="15"], [data-plans="16"]) .plan h3 {
+  font: 400 clamp(24px, 2.1vw, 36px)/1.2 var(--f-display);
+  letter-spacing: -.03em;
+}
+:is([data-plans="14"], [data-plans="15"], [data-plans="16"]) .plan p {
+  margin: 12px 0 30px;
+  color: inherit;
+  opacity: .84;
+}
+#packages:is([data-plans="14"], [data-plans="15"], [data-plans="16"]) .plan .action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 500 16px/1.35 var(--f-body);
+  min-height: 52px;
+  padding: 12px 16px;
+  margin: 0;
+  text-decoration: none;
+  color: var(--palette-paper);
+  background: var(--palette-red);
+  transition: background-color .18s, color .18s;
+}
+@media (min-width: 861px) {
+  :is([data-plans="14"], [data-plans="15"]) .plan {
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+}
+/* 14. Единый темный блок с разделителями и светлыми кнопками. */
+[data-plans="14"] .plans {gap: 0}
+[data-plans="14"] .plan {background: var(--palette-graphite); color: var(--palette-paper)}
+[data-plans="14"] .plan + .plan {border-left: 1px solid var(--palette-white-line)}
+[data-plans="14"] .plan .price {
+  border-top: 1px solid var(--palette-white-line);
+  padding-top: 20px;
+  margin-bottom: 20px;
+  color: var(--palette-light);
+  font: 450 clamp(19px, 1.6vw, 26px)/1.35 var(--f-body);
+}
+#packages[data-plans="14"] .plan .action {background: var(--palette-light); color: var(--palette-graphite)}
+
+/* 15. Сначала стоимость, затем название и условия. */
+[data-plans="15"] .plan {background: var(--palette-light)}
+[data-plans="15"] .plan .price {
+  grid-row: 1;
+  margin-bottom: 24px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--palette-line);
+  font: 400 clamp(22px, 1.95vw, 34px)/1.25 var(--f-display);
+  letter-spacing: -.035em;
+  white-space: normal;
+  color: var(--palette-red);
+}
+[data-plans="15"] .plan h3 {font: 500 clamp(20px, 1.55vw, 26px)/1.3 var(--f-body); letter-spacing: 0}
+
+/* 16. Строки с отдельными колонками для сравнения условий и цен. */
+[data-plans="16"] .plans {grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 2px solid var(--palette-graphite)}
+[data-plans="16"] .plan {
+  background: var(--palette-paper);
+  border-bottom: 1px solid var(--palette-line);
+  grid-template-columns: 1fr 1.2fr auto auto;
+  align-items: center;
+  gap: clamp(16px, 2.5vw, 44px);
+  padding: 26px 16px;
+}
+[data-plans="16"] .plan h3 {font-size: clamp(23px, 1.8vw, 31px)}
+[data-plans="16"] .plan p {margin: 0}
+[data-plans="16"] .plan .price {color: var(--palette-red); font-variant-numeric: tabular-nums; text-align: right; min-width: 9em}
+#packages[data-plans="16"] .plan .action {
+  align-self: center;
+  border: 1px solid var(--palette-red);
+  color: var(--palette-red);
+  background: transparent;
+  padding-inline: 24px;
+}
+#packages:is([data-plans="14"], [data-plans="15"], [data-plans="16"]) .plan:not(.selected):is(:hover, :focus-within) .action {
+  background: var(--palette-red);
+  color: var(--palette-paper);
+}
+#packages[data-plans="15"] .plan:not(.selected):is(:hover, :focus-within) .action {background: var(--palette-graphite)}
+#packages:is([data-plans="14"], [data-plans="15"], [data-plans="16"]) .plan.selected {
+  background: var(--palette-red);
+  color: var(--palette-paper);
+}
+#packages:is([data-plans="14"], [data-plans="15"], [data-plans="16"]) .plan.selected .action {
+  background: var(--palette-paper);
+  color: var(--palette-graphite);
+}
+@media (min-width: 861px) and (max-width: 1100px) {
+  [data-plans="16"] .plan {grid-template-columns: 1fr auto auto; gap: 8px 24px}
+  [data-plans="16"] .plan p {grid-area: 2/1}
+  [data-plans="16"] .plan .price {grid-area: 1/2/3}
+  [data-plans="16"] .plan .action {grid-area: 1/3/3}
+}
+@media (max-width: 860px) {
+  [data-plans="14"] .plan + .plan {border-left: 0; border-top: 1px solid var(--palette-white-line)}
+  :is([data-plans="14"], [data-plans="15"]) .plan p {margin-bottom: 20px}
+  [data-plans="16"] .plan {grid-template-columns: 1fr auto; gap: 10px; padding-inline: 0}
+  [data-plans="16"] .plan :is(h3, p) {grid-column: 1/-1}
+  [data-plans="16"] .plan .price {text-align: left; min-width: 0; font-size: 17px}
+  #packages[data-plans="16"] .plan .action {padding-inline: 12px; font-size: 15px}
+  #packages[data-plans="16"] .plan.selected {background: var(--palette-light); color: var(--palette-graphite)}
+  #packages[data-plans="16"] .plan.selected .action {background: var(--palette-graphite); color: var(--palette-paper)}
+}
+@media (max-width: 420px) {
+  [data-plans="16"] .plan {grid-template-columns: minmax(0, 1fr)}
+  [data-plans="16"] .plan .price {margin: 8px 0}
+}
+
+/* 17. Пакеты строками с общей колонкой цен. */
+[data-plans="17"] .plans {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  border-top: 2px solid var(--palette-graphite);
+}
+[data-plans="17"] .plan {
+  grid-row: auto;
+  grid-template-columns: 1fr 1.25fr minmax(200px, .72fr);
+  grid-template-rows: auto;
+  align-items: center;
+  gap: 3vw;
+  padding-block: clamp(18px, 1.45vw, 30px);
+  border-top: 0;
+  border-bottom: 1px solid var(--palette-line);
+  background: var(--palette-paper);
+}
+[data-plans="17"] .plan :is(h3, p) {grid-column: auto; align-self: center; margin: 0}
+#packages[data-plans="17"] .plan .action {align-self: center}
+@media (max-width: 1000px) {
+  [data-plans="17"] .plan {grid-template-columns: 1fr minmax(190px, .55fr); gap: 8px 24px}
+  [data-plans="17"] .plan p {grid-area: 2/1}
+  [data-plans="17"] .plan .action {grid-area: 1/2/3}
+}
+@media (max-width: 600px) {
+  [data-plans="17"] .plan {grid-template-columns: minmax(0, 1fr)}
+  [data-plans="17"] .plan .action {grid-area: auto}
+  [data-plans="17"] .plan p {margin-bottom: 12px}
+}
+
+/* 18. Цена открывает каждую колонку. */
+[data-plans="18"] .plans {gap: 0; border-block: 1px solid var(--palette-line)}
+[data-plans="18"] .plan {
+  border: 0;
+  background: var(--palette-paper);
+  --price-accent: var(--palette-graphite);
+  --price-hover: transparent;
+}
+[data-plans="18"] .plan + .plan {border-left: 1px solid var(--palette-line)}
+[data-plans="18"] .plan p {margin-bottom: 0}
+#packages[data-plans="18"] .plan .action {
+  grid-row: 1;
+  justify-content: space-between;
+  padding: 0 0 24px;
+  margin-bottom: 24px;
+  background: transparent;
+  border-bottom: 1px solid var(--palette-line);
+  color: var(--palette-red);
+  font: 400 clamp(20px, 1.83vw, 32px)/1.3 var(--f-display);
+  letter-spacing: -.025em;
+}
+#packages[data-plans="18"] .plan:not(.selected):hover {background: var(--palette-light)}
+#packages[data-plans="18"] .plan.selected .action {background: transparent; color: inherit; border-color: var(--palette-white-line)}
+@media (max-width: 860px) {
+  [data-plans="18"] .plan {grid-template-rows: auto auto auto}
+  [data-plans="18"] .plan + .plan {border: 0; border-top: 1px solid var(--palette-line)}
+  #packages[data-plans="18"] .plan .action {margin-bottom: 16px; padding-bottom: 14px}
+}
+
+#packages .plan .action {cursor: pointer; border-radius: 0}
+#packages.price-plans .plan .action {gap: 10px}
+#packages.price-plans .plan .action::before {z-index: auto; transition: none}
+#packages.price-plans .plan.selected .action::before {
+  content: "";
+  display: block;
+  position: static;
+  flex: 0 0 auto;
+  width: 8px;
+  height: 15px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+  background: none;
+}
+#packages.price-plans .plan.selected .action:hover::before,
+#packages.price-plans .plan.selected .action:focus-visible::before {
+  transform: translateY(-2px) rotate(45deg);
+}
+#packages[data-plans="18"] .plan .action::before {order: 1}
+#packages[data-plans="18"] .plan:not(.selected) .action::before {
+  content: "";
+  display: block;
+  position: static;
+  flex: 0 0 18px;
+  height: 18px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: none;
+  transform: none;
+}
+#packages[data-plans="19"] .plan.selected {
+  background: var(--palette-red);
+  border-color: var(--palette-red);
+  color: var(--palette-paper);
+}
+#packages[data-plans="19"] .plan.selected .action {
+  color: var(--palette-red);
+  background: var(--palette-paper);
+}

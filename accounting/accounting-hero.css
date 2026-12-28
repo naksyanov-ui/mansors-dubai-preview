@@ -1,0 +1,299 @@
+/* Reuse the homepage loader and champagne line from DepthFullPage. */
+.accounting .hero-loader {
+  z-index:10000;
+  background:var(--palette-red);
+  transition:none;
+}
+html[data-account-photo] .accounting .hero-loader {background:var(--palette-graphite)}
+.accounting .hero-loader__logo {width:106px}
+.accounting .hero-loader__line {width:106px;margin-top:20px;background:rgb(255 255 255 / .23)}
+html:not([data-hero-load]) .accounting .hero-loader {display:none}
+html[data-hero-load="pending"] .accounting .account-backgrounds {visibility:hidden}
+html[data-hero-load="opening"] {overflow:hidden}
+html[data-hero-load="opening"] .accounting .hero-loader {
+  visibility:visible;opacity:1;pointer-events:auto;
+}
+/* Keep the sheet opaque. The stationary mark belongs only to the wait. */
+html[data-hero-load="opening"] .accounting :is(.hero-loader__content,.hero-content,.account-scene,.motion-light,.corporate-header) {visibility:hidden}
+/* The solid hero matches the loader. Bring the photo and text in over it. */
+.accounting .account-hero.running .account-scene {animation:account-fade-in .62s ease-out backwards}
+.accounting:has(.account-hero.running) .corporate-header__inner {
+  animation:account-fade-in .78s cubic-bezier(.32,0,.24,1) backwards;
+}
+.accounting .account-hero.running .hero-content {
+  animation:account-fade-in .66s cubic-bezier(.32,0,.24,1) .08s backwards;
+}
+@keyframes account-fade-in {from {opacity:0}}
+
+.accounting .account-hero {
+  grid-template-columns: minmax(0,1fr);
+  background: var(--palette-graphite);
+}
+.accounting .account-hero:is([data-background="red"],[data-background="wine"]) {background:var(--palette-red)}
+.accounting .account-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--palette-graphite);
+}
+.accounting .account-hero .account-scene img {
+  height: 100%;
+  display: block;
+  object-position: var(--shot-position,50% 50%);
+}
+.accounting .account-scene {isolation:isolate;overflow:hidden}
+.accounting .account-scene::after {
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(16,14,22,.76),rgba(16,14,22,.64) 39%,rgba(16,14,22,.68) 58%,rgba(16,14,22,.83));
+}
+.accounting [data-background="red"] .account-scene {display:none}
+.accounting [data-background="wine"] .account-scene {background:var(--palette-red)}
+.accounting [data-background="wine"] .account-scene img {
+  mix-blend-mode:luminosity;opacity:.43;
+}
+.accounting [data-background="wine"] .account-scene::after {
+  background:linear-gradient(180deg,rgba(35,5,14,.54),rgba(41,4,14,.34) 37%,rgba(33,3,13,.40) 59%,rgba(26,3,12,.66));
+}
+.accounting [data-background="wine"] .motion-light {opacity:.32}
+.accounting [data-background="photo"] .motion-light {display:none}
+/* Low-detail studies. Keep the wordmark and leading edge of the title on solid burgundy. */
+.accounting .soft-light .account-scene {
+  background:linear-gradient(104deg,var(--palette-red) 12%,#800815 56%,#620c18 100%);
+}
+.accounting .account-hero.soft-light .account-scene img {
+  position:absolute;inset:0 0 0 auto;width:var(--field,85%);
+  object-position:var(--focus,50% 50%);
+  mask-image:linear-gradient(to right,transparent 3%,#0006 39%,#000 77%);
+  opacity:var(--exposure,.34);
+  filter:grayscale(1) contrast(var(--contrast,1.12)) brightness(.92) blur(clamp(3px,var(--softness,.48vw),14px));
+}
+.accounting .soft-light .account-scene::after {
+  background:linear-gradient(180deg,rgba(49,1,12,.23),transparent 32%,rgba(32,0,8,.07) 63%,rgba(35,0,9,.34));
+}
+.accounting .soft-light .motion-light {opacity:.17}
+/* The plain photo and the burgundy crop share a focal point unless adjusted below. */
+.accounting [data-shot="canopy"] {--shot-position:var(--focus);--field:99%;--focus:58% 33%;--softness:.26vw;--exposure:.40}
+.accounting [data-shot="ridge"] {--shot-position:var(--focus);--field:100%;--focus:50% 22%;--softness:.28vw;--exposure:.36}
+.accounting [data-shot="hatta"] {--shot-position:var(--focus);--field:100%;--focus:50% 56%;--softness:.4vw;--contrast:1.4;--exposure:.38}
+@media(max-width:700px) {
+  .accounting .account-hero.soft-light .account-scene img {
+    width:100%;mask-image:linear-gradient(105deg,transparent,#0008 43%,#000 94%);
+    filter:grayscale(1) contrast(var(--contrast,1.12)) brightness(.86) blur(clamp(2px,var(--softness,4px),6px));
+  }
+  .accounting [data-shot="canopy"] {--focus:72% 50%}
+  .accounting [data-shot="ridge"] {--focus:73% 50%}
+}
+/* Leave just one edge of the cabin window in frame on wide screens. */
+.accounting [data-shot="descent"] {--field:83%;--focus:34% 28%;--exposure:.45;--contrast:1.52}
+.accounting .account-hero.soft-light[data-shot="descent"] .account-scene img {
+  filter:grayscale(1) contrast(var(--contrast)) brightness(.92);
+}
+.accounting [data-shot="descent"][data-background="photo"] .account-scene img {
+  filter:brightness(1.24) contrast(1.15) saturate(1.28);
+}
+.accounting .account-hero.window-view .account-scene img {
+  position:absolute;inset:0 auto 0 var(--offset,calc(100% - var(--field)));
+  max-width:none;width:var(--field);object-position:var(--focus);
+  mask-image:linear-gradient(to right,transparent,#000 19%);
+}
+.accounting .window-view[data-background="photo"] .account-scene {background:#0a101b}
+.accounting .window-view[data-background="photo"] .account-scene::after {
+  background:linear-gradient(180deg,rgba(8,12,23,.67),rgba(8,12,23,.53) 35%,rgba(8,12,23,.58) 60%,rgba(8,12,23,.78)),
+    linear-gradient(90deg,rgba(8,12,23,.44),transparent 93%);
+}
+@media(max-width:700px) {
+  .accounting .account-hero.window-view .account-scene img {
+    width:100%;left:0;mask-image:none;
+  }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .accounting .account-scene img {
+    transform:scale(1.065) translate(calc(var(--mx) * -3%),calc(var(--my) * -2% + var(--progress) * 1.8%));
+    transition:transform .92s cubic-bezier(.18,.7,.23,1)
+  }
+}
+.accounting .account-hero .hero-content {
+  width: 100%;
+  max-width: 1920px;
+  margin: auto;
+  display: grid;
+  align-items: start;
+  grid-template-columns: 1fr auto;
+  gap: clamp(22px, 3.7svh, 46px) 4vw;
+  padding-block: clamp(72px, 10svh, 132px) clamp(40px, 7svh, 88px);
+}
+.accounting .account-hero h1 {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: min(7.1vw, 136px);
+  line-height: 1.08;
+  letter-spacing: -.03em;
+  word-spacing: .035em;
+  font-weight: 350;
+  text-box: trim-start cap alphabetic;
+  font-style: normal;
+  margin-bottom: clamp(26px, 4svh, 54px);
+}
+.accounting .account-hero .hero-content p {
+  margin: 0;
+  font-size: clamp(18px, 1.48vw, 24px);
+  max-width: 51ch;
+  line-height: 1.44;
+  text-wrap: pretty;
+}
+@media (min-width: 701px) {
+  .accounting .account-hero .hero-content p { text-box: trim-start cap alphabetic; }
+}
+.accounting .account-hero .account-actions { gap: 12px; }
+.accounting .account-hero .account-actions .action {
+  min-height: 56px;
+  padding-inline: clamp(20px, 2.2vw, 36px);
+  border-radius: 0;
+}
+.accounting .account-hero .action--primary { background: var(--palette-paper); color: var(--palette-red); }
+.accounting .account-hero .action--primary:hover { background: var(--palette-silver); }
+.accounting .account-hero .action--link { border-color: var(--palette-champagne); }
+@media (max-width: 1000px) {
+  .accounting .account-hero .account-actions { display: grid; }
+}
+@media (max-width: 700px) {
+  .accounting .account-hero .hero-content p { max-width: none; }
+}
+@media (max-width: 360px) {
+  .accounting .account-hero .hero-content p { font-size: 17px; }
+}
+
+
+.accounting .account-hero {
+  --ease: cubic-bezier(.19,.8,.22,1);
+  --progress: 0;
+  --mx: 0;
+  --my: 0;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.accounting .account-hero h1 > span { display: block; }
+.accounting .account-hero .account-actions .action::before { display: none; }
+.accounting .hero-rule {
+  grid-area: 2 / 1 / 3 / -1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.accounting .hero-rule::before {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--palette-champagne-line);
+}
+/* Local comparison bar, outside the header and hero. */
+.account-backgrounds:not([hidden]) {
+  display:flex;justify-content:center;align-items:center;gap:14px;
+  padding:7px 12px;color:var(--palette-graphite);background:var(--palette-paper);
+  border-bottom:1px solid var(--palette-line);font:450 13px/1.25 var(--f-body);
+  font-variant-numeric:tabular-nums;overflow-anchor:none
+}
+.account-backgrounds #background-options:not([hidden]),
+.account-backgrounds :is(.background-tones,.background-shots,.background-numbers) {
+  display:flex;align-items:center;gap:2px
+}
+.account-backgrounds #background-options {gap:14px}
+.account-backgrounds :is(button,select) {
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;
+  font:inherit;color:inherit;background:transparent;border:0;border-radius:0;
+  padding:6px 10px;white-space:nowrap;cursor:pointer
+}
+.account-backgrounds .background-toggle {color:var(--palette-muted)}
+.account-backgrounds .background-toggle[aria-expanded=false] svg {rotate:180deg}
+.account-backgrounds .background-shots button {width:36px;padding:0}
+.account-backgrounds .background-shots select {display:none;min-width:60px}
+.account-backgrounds svg {fill:none;stroke:currentColor;stroke-width:1.5}
+.account-backgrounds .background-replay {margin-left:8px;color:var(--palette-red)}
+.account-backgrounds :is(button,select):hover {background:var(--palette-light)}
+.account-backgrounds button[aria-pressed=true] {color:var(--palette-paper);background:var(--palette-graphite)}
+.account-backgrounds .background-numbers button[aria-pressed=true] {background:var(--palette-red)}
+.account-backgrounds :is(button,select):focus-visible {outline:2px solid var(--palette-champagne);outline-offset:-2px}
+.account-backgrounds:has(.background-toggle[aria-expanded=false]) {padding-block:0}
+@media(max-width:620px) {
+  .account-backgrounds:not([hidden]) {padding:5px 6px;gap:0;font-size:12px;flex-wrap:wrap}
+  .account-backgrounds #background-options:not([hidden]) {display:contents}
+  .account-backgrounds :is(button,select) {min-height:38px;padding-inline:6px}
+  .account-backgrounds .background-shots {justify-content:center;flex-basis:100%;gap:2px}
+  .account-backgrounds .background-shots button {width:clamp(32px,12vw,42px)}
+  .account-backgrounds .background-replay {margin-left:2px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .account-backgrounds .background-shots .background-replay {display:none}
+}
+.accounting .account-hero h1 > :nth-child(2) { --delay: 95ms; }
+.accounting .account-hero h1 > :nth-child(3) { --delay: 190ms; }
+.accounting .account-hero.running :is(.account-actions,p) { animation: ms-settle .78s var(--ease) .12s backwards; }
+.accounting .account-hero.running .hero-rule::before { animation: ms-line 1.1s var(--ease) .2s backwards; }
+@keyframes ms-settle { from { opacity: .55; translate: 0 10px; } }
+@keyframes ms-line { from { scale: 0 1; } }
+
+.accounting .account-hero {
+  margin-top:calc(-1 * var(--corporate-header-height,104px));
+  padding-top:var(--corporate-header-height,104px);
+  border-top:0;
+}
+.accounting .corporate-header.motion-header-shared {
+  background-color:transparent;
+  transition:background-color .28s ease;
+}
+.accounting .corporate-header.motion-header-filled {background-color:var(--palette-red)}
+.accounting:has(.account-hero[data-background="photo"]) .corporate-header.motion-header-filled {background-color:var(--palette-graphite)}
+:not(.running) .motion-light::before {transition:none}
+@media (prefers-reduced-motion: reduce) {
+  .accounting .corporate-header.motion-header-shared {transition:none}
+}
+
+.accounting .motion-light {
+  display:block;
+  position:absolute;inset:0;overflow:hidden;z-index:-1;
+}
+.accounting .motion-light::before {
+  content:"";position:absolute;inset:-40%;
+  transform:translate(calc(var(--mx)*4%),calc(var(--my)*3% + var(--progress)*8%)) skew(-23deg,-9deg);
+  transition:transform .9s ease-out;
+  filter:blur(clamp(10px,1.5vw,32px));
+  background:
+    linear-gradient(152deg,transparent 43%,rgba(55,0,10,.26) 44%,transparent 59%),
+    linear-gradient(99deg,transparent 50%,rgba(255,204,150,.14) 62%,rgba(54,0,8,.30) 63%,transparent 79%);
+  mask-image:linear-gradient(90deg, transparent 18%,black 65%);
+}
+.accounting .account-hero.running .motion-light::before {animation:ms-sun 2.3s var(--ease) backwards}
+@keyframes ms-sun {from{translate:-13% 6%;opacity:.16}}
+.accounting .account-hero.running h1 > * {
+  animation:type-breathe 1.45s cubic-bezier(.22,.62,.28,1) var(--delay,0ms) backwards;
+}
+@keyframes type-breathe {
+  from {font-weight:200;letter-spacing:.005em;opacity:.57}
+}
+
+@media (max-width: 700px) {
+  .accounting .account-hero .hero-content {
+    grid-template-columns: minmax(0,1fr);
+    min-height: 0;
+    gap: 20px;
+    padding: clamp(68px, 9svh, 96px) var(--gutter) 40px;
+  }
+  .accounting .account-hero h1 {
+    grid-area: auto;
+    font-size: 7.65vw;
+    line-height: 1.12;
+    margin-bottom: 32px;
+  }
+  .accounting .account-hero :is(.hero-content p, .account-actions) {
+    grid-area: auto;
+    display: grid;
+    max-width: none;
+  }
+}
+
+
+/* Keep the CTA legible on both the plain and the tinted burgundy backgrounds. */
+.accounting .account-hero[data-background="photo"] .action--primary {color:var(--palette-graphite)}
+.accounting .account-hero .action:focus-visible {outline:2px solid var(--palette-paper);outline-offset:5px}
