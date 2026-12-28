@@ -264,6 +264,33 @@ body.accounting.hero-preview #contact .contact-hours { line-height: 1.35; }
 
 /* The root already reserves the actual header height for anchors. */
 html:has(body.accounting) { scroll-padding-bottom: 108px; }
+.accounting #cases {
+  --c-bg: var(--palette-light);
+  --c-fg: var(--palette-graphite);
+  --c-muted: var(--palette-muted);
+  --c-line: var(--palette-line);
+  --c-panel: var(--palette-paper);
+  --c-accent: var(--palette-red);
+  background: var(--c-bg);
+  color: var(--c-fg);
+}
+.accounting #cases::before { content: none; }
+.accounting #cases #cases-title { color: var(--c-fg); }
+.accounting #cases .reviews-navigation button,
+.accounting #cases .reviews-actions .action--link {
+  color: var(--c-fg);
+  border-color: currentColor;
+}
+.accounting #cases .reviews-navigation button:enabled:hover,
+.accounting #cases .reviews-actions .action--link:is(:hover, :focus-visible) {
+  background: var(--c-fg);
+  border-color: var(--c-fg);
+  color: var(--palette-paper);
+}
+.accounting #cases :is(button, a, .reviews-track):focus-visible {
+  outline: 2px solid var(--palette-red);
+  outline-offset: 3px;
+}
 .accounting #cases blockquote { overflow-wrap: anywhere; hyphens: auto; }
 @media (max-width: 760px) {
   body.accounting[data-request="2"] .consultation-float {
