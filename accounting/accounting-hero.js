@@ -73,6 +73,7 @@
     url.searchParams.set('tone', photoTone);
     url.hash = 'top';
     if (location.protocol !== 'file:') history.replaceState(history.state, '', url);
+    picker.dispatchEvent(new CustomEvent('backgroundchange', {detail: url}));
   }
   for (const button of tones) {
     button.addEventListener('click', () => compare(button.dataset.tone));
@@ -88,7 +89,8 @@
     window.scrollTo({top:0,behavior:'instant'});
     playIntro(true).catch(dismissIntro);
   });
-  picker.hidden = true;
+  picker.classList.toggle('backgrounds-client', params.get('review') !== '1');
+  picker.hidden = params.get('backgrounds') === '0';
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = matchMedia('(hover:hover) and (pointer:fine)');
   let frame = 0;

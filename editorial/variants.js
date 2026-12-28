@@ -87,8 +87,8 @@
     if (location.protocol !== 'file:') history.replaceState(history.state,'',url);
     syncLinks();
   }
-  function syncLinks() {
-    const url = new URL(location.href);
+  document.querySelector('.account-backgrounds')?.addEventListener('backgroundchange', e => syncLinks(e.detail));
+  function syncLinks(url = new URL(location.href)) {
     for (const a of document.querySelectorAll('a[hreflang]')) {
       const target = new URL(a.href);
       if (target.origin !== url.origin) continue;

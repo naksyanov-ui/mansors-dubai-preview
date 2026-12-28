@@ -682,12 +682,10 @@
   height: 15px;
   border: solid currentColor;
   border-width: 0 2px 2px 0;
+  /* The shared button translates its hover overlay. Here the overlay is a checkmark. */
+  translate: none;
   transform: translateY(-2px) rotate(45deg);
   background: none;
-}
-#packages.price-plans .plan.selected .action:hover::before,
-#packages.price-plans .plan.selected .action:focus-visible::before {
-  transform: translateY(-2px) rotate(45deg);
 }
 #packages[data-plans="18"] .plan .action::before {order: 1}
 #packages[data-plans="18"] .plan:not(.selected) .action::before {
