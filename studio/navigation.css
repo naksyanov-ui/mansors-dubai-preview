@@ -13,7 +13,7 @@
 .corporate-header.ms-nav .language-switcher>a{display:grid;place-items:center;min-height:44px;min-width:36px;padding:0!important;color:inherit;background:none!important;font:inherit;font-size:14px;text-decoration:none}
 .corporate-header.ms-nav .language-switcher>a:not([aria-current]):not(:hover){opacity:.68}
 .corporate-header.ms-nav .menu-toggle{display:none!important}
-@media(max-width:1150px){
+@media(max-width:1279px){
  .corporate-header.ms-nav .corporate-header__inner{gap:8px!important;min-height:72px!important;padding:0 4vw!important}
  .corporate-header.ms-nav .corporate-header__logo{flex-basis:clamp(112px,18vw,152px)!important}
  .corporate-header.ms-nav .menu-toggle{display:grid!important;place-content:center;gap:7px;background:none;color:inherit;border:0;padding:0;width:44px;height:44px;cursor:pointer}
